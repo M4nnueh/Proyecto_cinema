@@ -1,0 +1,109 @@
+
+
+/* Contenedor del formulario */
+.register-box {
+  width: 420px;
+  max-width: 95%;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  color: var(--secondary);
+  animation: ms-fadeIn .35s ease;
+  text-align: center;
+}
+
+/* Título */
+.register-box h2 {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.register-box .subtitulo {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  color: #6c757d;
+}
+
+/* Input + Select */
+.register-box .form-label {
+  display: block;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 12px 0 6px;
+  color: var(--secondary);
+}
+
+.register-box .form-control,
+.register-box select {
+  width: 100%;
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 0.97rem;
+  color: var(--secondary);
+  outline: none;
+  transition: border-color .2s ease;
+}
+
+.register-box .form-control:focus,
+.register-box select:focus {
+  border-color: var(--primary);
+}
+
+/* Botón */
+.register-box .btn-register {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .08s ease;
+}
+
+.register-box .btn-register:hover {
+  background: var(--primary-dark);
+}
+
+.register-box .btn-register:active {
+  transform: translateY(1px);
+}
+
+/* Link hacia login */
+.register-box .login-link {
+  margin-top: 16px;
+  font-size: 0.93rem;
+  color: var(--secondary);
+}
+
+.register-box .login-link a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-box .login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animación */
+@keyframes ms-fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivo */
+@media(max-width: 480px) {
+  .register-box { padding: 22px 16px; }
+  .register-box h2 { font-size: 1.45rem; }
+}

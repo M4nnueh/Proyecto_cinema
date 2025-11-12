@@ -1,0 +1,112 @@
+/* login.css - estilos scoped para login (NO modificar body) */
+
+/* Asegúrate de tener :root con --primary en tu stilitos.css */
+.login-box {
+  width: 380px;
+  max-width: 92%;
+  margin: 40px auto;
+  background: #ffffff;            /* caja clara, coherente con tema */
+  padding: 28px 22px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  color: var(--secondary);
+  animation: ms-fadeIn .35s ease;
+}
+
+/* Título centrado */
+.login-box .section__title,
+.login-box h2 {
+  margin: 0 0 14px;
+  font-size: 1.6rem;
+  color: var(--secondary);
+  text-align: center;
+}
+
+/* Input wrapper: mantiene iconos si los usas */
+.login-box .input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Icono (opcional) */
+.login-box .input-box i {
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+/* Campo de texto dentro del wrapper (evita afectar inputs globales) */
+.login-box .input-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--secondary);
+  width: 100%;
+  font-size: 0.98rem;
+}
+
+/* Placeholder visible y accesible */
+.login-box .input-box input::placeholder {
+  color: #9aa0a6;
+}
+
+/* Botón principal (no tocar .btn-primary global) */
+.login-box .btn-login {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .18s ease, transform .08s ease;
+}
+
+.login-box .btn-login:active { transform: translateY(1px); }
+.login-box .btn-login:hover { background: var(--primary-dark); }
+
+/* Links auxiliares */
+.login-box .extra-links {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.93rem;
+}
+
+.login-box .extra-links a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.login-box .extra-links a:hover {
+  text-decoration: underline;
+}
+
+/* Small helper for form labels inside login box */
+.login-box label.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: var(--secondary);
+}
+
+/* subtle animation */
+@keyframes ms-fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .login-box { padding: 20px 16px; }
+  .login-box .section__title { font-size: 1.4rem; }
+}
