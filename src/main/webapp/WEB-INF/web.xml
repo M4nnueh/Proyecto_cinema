@@ -6,25 +6,25 @@
          http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
 
     <servlet>
-    <servlet-name>LoginServlet</servlet-name>
-    <servlet-class>com.mycompany.proyecto_cinema.servlets.LoginServlet</servlet-class>
-</servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.mycompany.proyecto_cinema.servlets.LoginServlet</servlet-class>
+    </servlet>
 
-<servlet-mapping>
-    <servlet-name>LoginServlet</servlet-name>
-    <url-pattern>/Login</url-pattern>
-</servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/Login</url-pattern>
+    </servlet-mapping>
 
 
     <servlet>
-    <servlet-name>RegistroServlet</servlet-name>
-    <servlet-class>com.mycompany.proyecto_cinema.servlets.RegistroServlet</servlet-class>
-</servlet>
+        <servlet-name>RegistroServlet</servlet-name>
+        <servlet-class>com.mycompany.proyecto_cinema.servlets.RegistroServlet</servlet-class>
+    </servlet>
 
-<servlet-mapping>
-    <servlet-name>RegistroServlet</servlet-name>
-    <url-pattern>/Registro</url-pattern>
-</servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>RegistroServlet</servlet-name>
+        <url-pattern>/Registro</url-pattern>
+    </servlet-mapping>
 
 
     <servlet>
@@ -34,6 +34,16 @@
     <servlet-mapping>
         <servlet-name>LogoutServlet</servlet-name>
         <url-pattern>/Logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ProcesarCompraServlet</servlet-name>
+        <servlet-class>com.mycompany.proyecto_cinema.servlets.ProcesarCompraServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProcesarCompraServlet</servlet-name>
+        <url-pattern>/ProcesarCompraServlet</url-pattern>
     </servlet-mapping>
 
 </web-app>

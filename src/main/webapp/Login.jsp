@@ -53,12 +53,12 @@
                 <form action="Login" method="POST">
                     <label class="form-label">Correo electronico</label>
                     <div class="input-box">
-                        <input type="email" name="correo" placeholder="Tu correo" required>
+                        <input type="email" name="email" placeholder="Tu correo" required>
                     </div>
 
                     <label class="form-label">Contraseña</label>
                     <div class="input-box">
-                        <input type="password" name="clave" placeholder="Tu contraseña" required>
+                        <input type="password" name="password" placeholder="Tu contraseña" required>
                     </div>
 
                     <button type="submit" class="btn-login">Ingresar</button>

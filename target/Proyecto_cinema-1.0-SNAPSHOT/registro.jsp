@@ -55,7 +55,7 @@
             <input type="email" class="form-control" name="email" placeholder="test@test.com" required>
 
             <label class="form-label">Contraseña</label>
-            <input type="password" class="form-control" name="clave" placeholder="Mínimo 6 caracteres" required>
+            <input type="password" class="form-control" name="password" placeholder="Mínimo 6 caracteres" required>
 
             <label class="form-label">Confirmar contraseña</label>
             <input type="password" class="form-control" name="confirmar" placeholder="Repite tu contraseña" required>

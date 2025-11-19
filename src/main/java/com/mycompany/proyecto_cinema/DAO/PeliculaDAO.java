@@ -8,7 +8,6 @@ import java.util.List;
 
 public class PeliculaDAO {
 
-    // ✅ Obtener conexión desde tu clase centralizada
     private Connection cn;
 
     public PeliculaDAO() {
@@ -22,8 +21,7 @@ public class PeliculaDAO {
         List<pelicula> lista = new ArrayList<>();
         String sql = "SELECT * FROM pelicula ORDER BY estreno ASC";
 
-        try (PreparedStatement ps = cn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = cn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 lista.add(mapPelicula(rs));
@@ -131,39 +129,34 @@ public class PeliculaDAO {
     }
 
     // ---------------------------------------------
-    // PELÍCULAS EN CARTELERA
+    // LISTAR EN CARTELERA
     // ---------------------------------------------
     public List<pelicula> listarEnCartelera() {
-
-        List<pelicula> lista = new ArrayList<>();
-        String sql = "SELECT * FROM pelicula WHERE estado='EN_CARTELERA'";
-
-        try (PreparedStatement ps = cn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                lista.add(mapPelicula(rs));
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return lista;
+        return listarPorEstado("EN_CARTELERA");
     }
 
     // ---------------------------------------------
-    // PRÓXIMAMENTE
+    // LISTAR PRÓXIMAMENTE
     // ---------------------------------------------
     public List<pelicula> listarProximamente() {
+        return listarPorEstado("PROXIMAMENTE");
+    }
 
+    // ---------------------------------------------
+    // LISTAR POR ESTADO (GENÉRICO)
+    // ---------------------------------------------
+    public List<pelicula> listarPorEstado(String estado) {
         List<pelicula> lista = new ArrayList<>();
-        String sql = "SELECT * FROM pelicula WHERE estado='PROXIMAMENTE'";
+        String sql = "SELECT * FROM pelicula WHERE estado = ? ORDER BY estreno ASC";
 
-        try (PreparedStatement ps = cn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            while (rs.next()) {
-                lista.add(mapPelicula(rs));
+            ps.setString(1, estado);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapPelicula(rs));
+                }
             }
 
         } catch (Exception e) {
@@ -187,7 +180,7 @@ public class PeliculaDAO {
         p.setDuracion(rs.getInt("duracion"));
         p.setImagen(rs.getString("imagen"));
         p.setDirector(rs.getString("director"));
-        p.setEstado(rs.getString("estado")); // ✅ ahora sí
+        p.setEstado(rs.getString("estado"));
 
         return p;
     }

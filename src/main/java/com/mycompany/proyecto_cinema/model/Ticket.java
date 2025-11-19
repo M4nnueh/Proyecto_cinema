@@ -1,25 +1,73 @@
 package com.mycompany.proyecto_cinema.model;
 
+import java.math.BigDecimal;
+
 public class Ticket {
+
     private int id;
-    private int usuarioId;
-    private int asientoId;
+    private int idFuncion;
+    private int idAsiento;
+    private int idUsuario;
+    private int id_metodo_pago;   // ← CAMBIADO
+    private BigDecimal precio;
 
-    public Ticket(){}
-
-    public Ticket(int id, int usuarioId, int asientoId) {
-        this.id = id;
-        this.usuarioId = usuarioId;
-        this.asientoId = asientoId;
+    public Ticket() {
     }
 
-    // Getters & Setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public Ticket(int idFuncion, int idAsiento, int idUsuario, int id_metodo_pago, BigDecimal precio) {
+        this.idFuncion = idFuncion;
+        this.idAsiento = idAsiento;
+        this.idUsuario = idUsuario;
+        this.id_metodo_pago = id_metodo_pago;
+        this.precio = precio;
+    }
 
-    public int getUsuarioId() { return usuarioId; }
-    public void setUsuarioId(int usuarioId) { this.usuarioId = usuarioId; }
+    // getters y setters
+    public int getId() {
+        return id;
+    }
 
-    public int getAsientoId() { return asientoId; }
-    public void setAsientoId(int asientoId) { this.asientoId = asientoId; }
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getIdFuncion() {
+        return idFuncion;
+    }
+
+    public void setIdFuncion(int idFuncion) {
+        this.idFuncion = idFuncion;
+    }
+
+    public int getIdAsiento() {
+        return idAsiento;
+    }
+
+    public void setIdAsiento(int idAsiento) {
+        this.idAsiento = idAsiento;
+    }
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public int getid_metodo_pago() {
+        return id_metodo_pago;
+    }
+
+    public void setid_metodo_pago(int id_metodo_pago) {
+        this.id_metodo_pago = id_metodo_pago;
+    }
+
+    public BigDecimal getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(BigDecimal precio) {
+        this.precio = precio;
+    }
 }

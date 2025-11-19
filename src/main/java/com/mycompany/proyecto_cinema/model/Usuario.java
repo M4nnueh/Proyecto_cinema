@@ -6,14 +6,17 @@ public class Usuario {
     String nombre;
     String email;
     String clave;
+    String rol;
 
     public Usuario() {
     }
 
-    public Usuario(String nombre, String email, String clave) {
+    public Usuario(int id, String nombre, String email, String clave, String rol) {
+        this.id = id;
         this.nombre = nombre;
         this.email = email;
         this.clave = clave;
+        this.rol = rol;
     }
 
     public int getId() {
@@ -46,6 +49,14 @@ public class Usuario {
 
     public void setClave(String clave) {
         this.clave = clave;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 
 }

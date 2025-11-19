@@ -2,45 +2,75 @@ package com.mycompany.proyecto_cinema.DAO;
 
 import com.mycompany.proyecto_cinema.controller.ConexionBD;
 import com.mycompany.proyecto_cinema.model.Asiento;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.List;
+
+import java.sql.*;
+import java.util.*;
 
 public class AsientoDAO {
-    Connection con;
-    PreparedStatement ps;
-    ResultSet rs;
 
-    public List<Asiento> listar(int funcionId){
+    public List<Asiento> getAsientosByFuncion(int idFuncion) {
         List<Asiento> lista = new ArrayList<>();
-        String sql = "SELECT * FROM asiento WHERE funcion_id=?";
-        try {
-            con = ConexionBD.getConnection();
-            ps = con.prepareStatement(sql);
-            ps.setInt(1, funcionId);
-            rs = ps.executeQuery();
 
-            while(rs.next()){
-                lista.add(new Asiento(
+        String sql = "SELECT a.* FROM asiento a " +
+                     "JOIN funcion f ON f.id_sala = a.id_sala " +
+                     "WHERE f.id = ? " +
+                     "ORDER BY a.codigo";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idFuncion);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Asiento a = new Asiento(
                     rs.getInt("id"),
+                    rs.getInt("id_sala"),
                     rs.getString("codigo"),
                     rs.getBoolean("ocupado")
-                ));
+                );
+
+                lista.add(a);
             }
 
-        } catch(Exception e){}
+        } catch (Exception e) {
+            System.out.println("Error AsientoDAO: " + e.getMessage());
+        }
+
         return lista;
     }
+    public List<Asiento> getAsientosDisponibles(int idFuncion) {
+    List<Asiento> lista = new ArrayList<>();
 
-    public void ocupar(int asientoId){
-        String sql = "UPDATE asiento SET ocupado = TRUE WHERE id=?";
-        try{
-            con = ConexionBD.getConnection();
-            ps = con.prepareStatement(sql);
-            ps.setInt(1, asientoId);
-            ps.executeUpdate();
-        }catch(Exception e){}
+    String sql = "SELECT a.* FROM asiento a " +
+                 "JOIN funcion f ON f.id_sala = a.id_sala " +
+                 "WHERE f.id = ? AND a.ocupado = FALSE " +
+                 "ORDER BY a.codigo";
+
+    try (Connection con = ConexionBD.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, idFuncion);
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            Asiento asiento = new Asiento(
+                rs.getInt("id"),
+                rs.getInt("id_sala"),
+                rs.getString("codigo"),
+                rs.getBoolean("ocupado")
+            );
+
+            lista.add(asiento);
+        }
+
+    } catch (Exception e) {
+        System.out.println("Error getAsientosDisponibles: " + e.getMessage());
     }
+
+    return lista;
+}
+
 }

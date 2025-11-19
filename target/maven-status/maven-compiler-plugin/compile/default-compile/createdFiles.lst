@@ -2,10 +2,10 @@ com\mycompany\proyecto_cinema\model\Asiento.class
 com\mycompany\proyecto_cinema\model\Usuario.class
 com\mycompany\proyecto_cinema\DAO\AsientoDAO.class
 com\mycompany\proyecto_cinema\servlets\LoginServlet.class
-com\mycompany\proyecto_cinema\model\noticia.class
-com\mycompany\proyecto_cinema\model\sala.class
+com\mycompany\proyecto_cinema\servlets\ProcesarCompraServlet.class
 com\mycompany\proyecto_cinema\controller\ConexionBD.class
 com\mycompany\proyecto_cinema\DAO\PeliculaDAO.class
+com\mycompany\proyecto_cinema\model\Noticia.class
 com\mycompany\proyecto_cinema\model\pelicula.class
 com\mycompany\proyecto_cinema\DAO\CineDAO.class
 com\mycompany\proyecto_cinema\servlets\TestConexion.class
@@ -13,9 +13,12 @@ com\mycompany\proyecto_cinema\model\Funcion.class
 com\mycompany\proyecto_cinema\model\Ticket.class
 com\mycompany\proyecto_cinema\model\Horario.class
 com\mycompany\proyecto_cinema\servlets\RegistroServlet.class
+com\mycompany\proyecto_cinema\model\MetodoPago.class
+com\mycompany\proyecto_cinema\model\Sala.class
+com\mycompany\proyecto_cinema\model\Combo.class
+com\mycompany\proyecto_cinema\model\Reserva.class
+com\mycompany\proyecto_cinema\DAO\TicketDAO.class
 com\mycompany\proyecto_cinema\DAO\UsuarioDAO.class
 com\mycompany\proyecto_cinema\model\Cine.class
-com\mycompany\proyecto_cinema\model\combo.class
 com\mycompany\proyecto_cinema\DAO\FuncionDAO.class
-com\mycompany\proyecto_cinema\servlets\ComprarServlet.class
 com\mycompany\proyecto_cinema\servlets\LogOutServlet.class

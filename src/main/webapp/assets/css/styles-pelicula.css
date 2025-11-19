@@ -1,0 +1,130 @@
+/* ======= Card de película ======= */
+.movie-detail-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* ======= Imagen del poster ======= */
+/* ======= Imagen del poster ======= */
+.movie-cover {
+    display: block; /* Asegura que la imagen se comporte como un bloque */
+    width: 100%; /* Ocupa el 100% del ancho de su contenedor (col-md-4) */
+    max-width: 300px; /* Limita el ancho máximo para evitar que se extienda demasiado en pantallas muy grandes */
+    height: auto; /* Mantiene la proporción de aspecto */
+    max-height: 450px; /* Establece una altura máxima para la imagen, ajusta si es necesario */
+    object-fit: contain; /* ESCENCIAL: Redimensiona la imagen para que encaje completamente dentro del contenedor, manteniendo su relación de aspecto. Puede haber espacio vacío (letterboxing). */
+    
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    /* Añadido para centrar la imagen si es más pequeña que el max-width */
+    margin: 0 auto; 
+}
+
+/* Además, podemos asegurarnos de que el contenedor col-md-4 no permita que la imagen lo desborde */
+.col-md-4 {
+    display: flex; /* Usamos flexbox para centrar y controlar mejor el contenido */
+    justify-content: center; /* Centra horizontalmente la imagen */
+    align-items: flex-start; /* Alinea la imagen en la parte superior del contenedor */
+    /* Puedes añadir un min-height si quieres que todas las cartas de película tengan la misma altura mínima,
+       pero para la imagen gigante, el problema es más de la imagen en sí. */
+}
+
+/* * Para que la imagen se mantenga en el recuadro pequeño (col-md-4) 
+* y se vea bien sin que se estire, el contenedor col-md-4 debe tener 
+* una altura definida o limitada. Esto se maneja mejor con la combinación 
+* de max-height y object-fit.
+*/
+
+/* ... el resto de tu CSS */
+/* ======= Título ======= */
+.movie-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+/* ======= Sinopsis ======= */
+.movie-sinopsis {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ======= Información extra ======= */
+.movie-info p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* ======= Filas de funciones ======= */
+.funciones-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.funcion-card {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 250px;
+    flex: 1 0 auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.funcion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* ======= Botones dentro de función ======= */
+.funcion-card .btn {
+    font-weight: 700;
+}
+
+/* ======= HEADER FLEX ======= */
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ======= FOOTER FLEX ======= */
+.footer-flex {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* ======= Responsive ======= */
+@media (max-width: 768px) {
+    .movie-detail-card {
+        padding: 20px;
+    }
+
+    .movie-cover {
+        margin-bottom: 20px;
+    }
+
+    .funcion-card {
+        min-width: 200px;
+        padding: 15px;
+    }
+
+    .header-flex,
+    .footer-flex {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+
